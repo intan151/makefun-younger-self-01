@@ -26,6 +26,10 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 200, "entry must be 1-200 characters"
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert "\n" not in ENTRY, "entry must be a single line"
+    # One sentence only: exactly one sentence-ending period, at the end.
+    assert ENTRY.count(".") == 1 and ENTRY.endswith("."), (
+        "entry must be exactly one sentence"
+    )
 
 
 if __name__ == "__main__":
